@@ -2,7 +2,7 @@
 
 ## Scope and approach
 
-Build a complete, polished responsive complaint-management frontend for the college mini-project demonstration. Use Next.js App Router, React, TypeScript, Tailwind CSS, reusable shadcn-style UI primitives, Lucide icons, Recharts, and Sonner toasts. The first release will use realistic seeded data persisted to browser localStorage; it will not claim to provide production authentication or a live database. Keep data access behind typed repository/service functions so the mock adapter can later be replaced with Supabase/PostgreSQL APIs. Do not enable a managed server or database in this initial frontend-only stage.
+Build a complete, polished responsive complaint-management frontend for the college mini-project demonstration. Use Next.js App Router with static export, React, TypeScript, Tailwind CSS, reusable shadcn-style UI primitives, Lucide icons, Recharts, and Sonner toasts. The first release will use realistic seeded data persisted to browser localStorage; it will not claim to provide production authentication or a live database. Keep data access behind typed repository/service functions so the mock adapter can later be replaced with Supabase/PostgreSQL APIs. Do not enable a managed server or database in this initial frontend-only stage.
 
 The app has demo User and Admin roles. Login, registration, forgot-password, role selection, and password visibility are interactive mock flows with client-side validation. The user workspace includes a dashboard, new complaint form, complaint list/detail, notifications, and profile. The admin workspace includes dashboard analytics, all-complaints management, complaint detail/actions, notifications, user management, and settings. Shared app-shell navigation is role-aware and collapses into a mobile drawer. Complaint records, comments, status history, attachments metadata, notifications, and user profile/preferences are typed and stored through a local mock repository.
 
@@ -27,7 +27,7 @@ Three visual directions considered: **Indigo Operations Console** (0.06), a rest
 
 ## Routes and project structure
 
-- `src/app/` — App Router pages for `/login`, `/register`, `/forgot-password`, `/dashboard`, `/complaints`, `/complaints/new`, `/complaints/[id]`, `/notifications`, `/profile`, `/admin/dashboard`, `/admin/complaints`, `/admin/analytics`, `/admin/users`, and `/admin/settings`; root redirects to the correct demo entry/workspace.
+- `src/app/` — App Router pages for `/login`, `/register`, `/forgot-password`, `/dashboard`, `/complaints`, `/complaints/new`, `/complaints/detail?id=<complaintId>`, `/notifications`, `/profile`, `/admin/dashboard`, `/admin/complaints`, `/admin/analytics`, `/admin/users`, and `/admin/settings`; root redirects to the correct demo entry/workspace.
 - `src/components/layout/` — shared responsive sidebar, top bar, breadcrumbs, role-aware navigation, mobile drawer, theme menu, and account menu.
 - `src/components/ui/` — small reusable accessible controls (buttons, cards, badges, inputs, select, textarea, dialog, table, tabs, empty state, skeleton) styled consistently with Tailwind.
 - `src/components/complaints/` — complaint form, list/table and mobile cards, filters, status/priority badges, detail header, timeline, comments, admin action panel, attachment display.
@@ -39,7 +39,7 @@ Three visual directions considered: **Indigo Operations Console** (0.06), a rest
 
 ## Runtime and dependencies
 
-Use Next.js, React, and TypeScript on port 3000. Add Tailwind CSS and PostCSS, `lucide-react`, `recharts`, and `sonner`; implement focused reusable UI primitives in-project instead of depending on a generated external shadcn scaffold. Use a package-manager version pinned in `package.json`, with lifecycle permissions checked in before the first install. No Supabase SDK or database credentials are needed until a real backend is requested. Declare the app as a foreground managed development command after meaningful pages exist, then verify the preview responds over HTTP.
+Use Next.js static export, React, and TypeScript on port 3000 for the development preview and produce the production site under `out/`. Add Tailwind CSS and PostCSS, `lucide-react`, `recharts`, and `sonner`; implement focused reusable UI primitives in-project instead of depending on a generated external shadcn scaffold. Use a package-manager version pinned in `package.json`, with lifecycle permissions checked in before the first install. No Supabase SDK or database credentials are needed until a real backend is requested. Declare the app as a foreground managed development command after meaningful pages exist, then verify the preview responds over HTTP.
 
 ## Delivery boundary
 
